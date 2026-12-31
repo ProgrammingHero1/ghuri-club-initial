@@ -2,6 +2,8 @@
 
 A practice website for beginners. Students see a simple one-page site, right-click any section and pull it apart: what is inside, which tags are used, the CSS, the lessons, an experiment and an AI prompt.
 
+## [Practice Tasks](https://programminghero1.github.io/ghuri-club-initial/practice1-2/) 
+
 ## Run it
 
 Open `index.html` in a browser. There is nothing to install.
