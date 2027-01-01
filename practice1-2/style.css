@@ -3,7 +3,7 @@
 body { font: 17px/1.5 "Anek Bangla", Arial, sans-serif; color: var(--ink); background: var(--air); }
 h1, h2, h3 { line-height: 1.15; font-stretch: 85%; }
 button { font: inherit; font-weight: 700; color: inherit; cursor: pointer; border: 0; background: none; }
-code, pre, textarea { font-family: var(--mono); }
+code, pre, textarea { font-family: var(--mono); font-variant-ligatures: none; }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 .main, .quiet { padding: 0.55rem 1.4rem; border-radius: 30px; white-space: nowrap; transition: background 0.15s, translate 0.1s; }
 .main { background: var(--yellow); }
@@ -38,7 +38,6 @@ code, pre, textarea { font-family: var(--mono); }
 main { --pic: clamp(180px, (100dvh - 320px) / 2, 300px); display: grid; grid-template-columns: clamp(260px, var(--brief, clamp(340px, 28vw, 460px)), 40vw) 1.25rem minmax(0, 1fr) 1.25rem clamp(240px, var(--pics, calc(var(--pic) * 4 / 3)), 32vw); height: max(560px, 100dvh - 168px); padding: 1rem 1.25rem; }
 .brief { overflow-y: auto; padding: 1.1rem; border-radius: 12px; background: var(--paper); }
 .brief > * + * { margin-top: 0.7rem; }
-.topic { line-height: 1.35; font-size: 0.95rem; color: var(--blue); font-weight: 600; }
 .brief h2 { font-size: 1.7rem; font-weight: 800; }
 .brief h3 { margin-top: 1.2rem; font-size: 1.1rem; }
 .brief p code, .brief li code { font-size: 0.85em; font-weight: 600; color: var(--pink); }
@@ -49,10 +48,12 @@ main { --pic: clamp(180px, (100dvh - 320px) / 2, 300px); display: grid; grid-tem
 .checks .yes::before { content: "✓"; border-color: #0b7a50; background: #0b7a50; }
 .checks .no::before { content: "!"; border-color: var(--pink); background: var(--pink); }
 .values li { display: flex; align-items: baseline; gap: 0.6rem; padding: 0.3rem 0; line-height: 1.3; }
-.values button { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.15rem 0.5rem; border-radius: 6px; background: var(--air); text-align: left; }
+.values button { display: inline-flex; align-items: baseline; gap: 0.4rem; padding: 0.15rem 0.5rem; border-radius: 6px; background: var(--air); text-align: left; }
 .values button:hover { background: #cfe3f8; }
 .brief .values button code { color: var(--ink); }
-.values i { flex: none; width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgb(20 33 61 / 0.3); }
+.values .long { flex-direction: column; gap: 0.2rem; }
+.brief .values .long code { font-size: 0.78em; overflow-wrap: anywhere; }
+.values i { flex: none; align-self: center; width: 16px; height: 16px; border-radius: 4px; border: 1px solid rgb(20 33 61 / 0.3); }
 .hints { padding-left: 1.2rem; }
 .hints li + li { margin-top: 0.5rem; }
 .small { font-size: 0.9rem; color: #4d5b78; }
@@ -62,6 +63,12 @@ main { --pic: clamp(180px, (100dvh - 320px) / 2, 300px); display: grid; grid-tem
 
 /* Code */
 .code { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(90px, var(--top, 1fr)) 0.8rem minmax(90px, var(--bottom, 1fr)) auto; min-width: 0; min-height: 0; }
+
+/* Suggestions under the cursor */
+.suggestions { position: fixed; z-index: 5; min-width: 9rem; max-height: 206px; overflow-y: auto; padding: 4px; list-style: none; border-radius: 8px; font: 14px/22px var(--mono); color: var(--ink); background: #fff; box-shadow: 0 6px 20px rgb(0 0 0 / 0.45); scrollbar-width: thin; }
+.suggestions li { padding: 0.1rem 0.6rem; border-radius: 5px; white-space: nowrap; cursor: pointer; }
+.suggestions li:hover { background: var(--air); }
+.suggestions [aria-selected="true"], .suggestions [aria-selected="true"]:hover { background: var(--yellow); }
 
 /* Drag these to resize the panels */
 .split { position: relative; cursor: col-resize; touch-action: none; outline: 0; }
